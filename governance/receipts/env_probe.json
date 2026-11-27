@@ -1,0 +1,112 @@
+{
+  "cpu": {
+    "affinity_count": 4,
+    "cgroup": {
+      "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+      "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "400000",
+      "/sys/fs/cgroup/memory/memory.limit_in_bytes": "486238380032",
+      "/sys/fs/cgroup/memory/memory.usage_in_bytes": "10252288"
+    },
+    "os_cpu_count": 4,
+    "tools": {
+      "nproc": "1",
+      "nproc_all": "4"
+    }
+  },
+  "gpu_devices": [],
+  "mcp": {
+    "config_path": "/app/.agents/mcps/config.json",
+    "exists": true,
+    "server_count": 0,
+    "servers": []
+  },
+  "memory": {
+    "MemAvailable": "474831984 kB",
+    "MemFree": "474831984 kB",
+    "MemTotal": "474842168 kB"
+  },
+  "network": {
+    "probed": false
+  },
+  "packages": {
+    "cirq": {
+      "importable": false,
+      "version": null
+    },
+    "cryptography": {
+      "importable": true,
+      "version": "50.0.2"
+    },
+    "hypothesis": {
+      "importable": false,
+      "version": null
+    },
+    "numpy": {
+      "importable": false,
+      "version": null
+    },
+    "pennylane": {
+      "importable": false,
+      "version": null
+    },
+    "pynacl": {
+      "importable": true,
+      "version": "1.6.2"
+    },
+    "pytest": {
+      "importable": false,
+      "version": null
+    },
+    "qiskit": {
+      "importable": false,
+      "version": null
+    },
+    "scipy": {
+      "importable": false,
+      "version": null
+    },
+    "sympy": {
+      "importable": false,
+      "version": null
+    },
+    "z3": {
+      "importable": false,
+      "version": null
+    }
+  },
+  "platform": {
+    "machine": "x86_64",
+    "release": "4.19.0-gvisor",
+    "system": "Linux"
+  },
+  "probe_hash": "83722a80a9507d5ee2783b0cf6bd9bb701646c0c17274acacc495dc90111fb6d",
+  "probe_version": "1.0",
+  "python": {
+    "executable": "/usr/local/bin/python3",
+    "implementation": "CPython",
+    "version": "3.11.16"
+  },
+  "repo": {
+    "branch": "main",
+    "commit": "8fd19275ca15a3e40ebf3423d4240d12c6156c62",
+    "commit_short": "8fd1927",
+    "dirty_files": 1
+  },
+  "spawn_probes": [
+    {
+      "detail": "OSError: [Errno 12] Cannot allocate memory: '/usr/local/bin/python3'",
+      "limit_mb": 128,
+      "outcome": "ENOMEM"
+    },
+    {
+      "detail": "ok",
+      "limit_mb": 256,
+      "outcome": "OK"
+    }
+  ],
+  "timestamp_utc": "2026-11-27T11:39:02+00:00",
+  "trust_registry_file": {
+    "exists": false,
+    "path": "prototype/trusted_issuers.txt"
+  }
+}
