@@ -10,7 +10,7 @@ Audited against live records, not against documentation.
 | Repository `LICENSE` + `pyproject.toml` | this repo | Apache-2.0 | yes |
 | Isthmus package | PyPI `isthmus` 1.0.3 | Apache-2.0 | yes |
 | Isthmus preprint | Zenodo DOI 10.5281/zenodo.24339929 | CC-BY-4.0 | yes |
-| Historical deposit v1.1.0 | Zenodo DOI 10.5281/zenodo.23302046 (2026-10-11) | MIT | immutable, superseded |
+| Historical deposit v1.1.0 | Zenodo DOI 10.5281/zenodo.23302046 (2026-10-11) | earlier permissive license | immutable, superseded |
 
 ## Resolution
 
