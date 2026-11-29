@@ -1,6 +1,7 @@
 # RFC-002 — Semântica trivalente canónica do ZEPHIRUM
 
-**Estado:** DRAFT — aguarda ratificação do fundador
+**Estado:** SUSPENSA — não ratificada. Fundador, 2026-11-29: "não é pra usar — a decisão trivalente".
+Nenhuma alteração de código foi feita por esta RFC. Aguarda clarificação de âmbito antes de qualquer retoma.
 **Data:** 2026-11-29
 **Autor:** Supervisor Geral da Infraestrutura ZEPHIRUM
 
