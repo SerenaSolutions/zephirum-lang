@@ -80,12 +80,12 @@ def _run_kernel(cudaq, programa: dict[str, Any], shots: int) -> dict[str, int]:
             name = str(gate.get("gate", "")).lower()
             idx = int(gate.get("qubit", 0))
             if name == "x":
-                x(q[idx])
+                x(q[idx])  # noqa: F821 (CUDA-Q kernel intrinsic)  # noqa: F821 (CUDA-Q kernel intrinsic)
             elif name == "h":
-                h(q[idx])
+                h(q[idx])  # noqa: F821 (CUDA-Q kernel intrinsic)  # noqa: F821 (CUDA-Q kernel intrinsic)
             elif name == "z":
-                z(q[idx])
-        mz(q)
+                z(q[idx])  # noqa: F821 (CUDA-Q kernel intrinsic)  # noqa: F821 (CUDA-Q kernel intrinsic)
+        mz(q)  # noqa: F821 (CUDA-Q kernel intrinsic)
 
     result = cudaq.sample(kernel, shots_count=shots)
     return {str(k): int(v) for k, v in result.items()}
