@@ -23,7 +23,7 @@ def distancias(grafo, origem):
     return d
 
 
-def alcance_causal(grafo, alvos, profundidade):
+def alcance_causal(grafo, alvos, profundidade, origem=0):
     """Return (verdict, code, detail).
 
     1       = every target is inside the causal cone of depth `profundidade`
@@ -34,14 +34,14 @@ def alcance_causal(grafo, alvos, profundidade):
         return "REFUSED", "DEPTH_INVALID", "negative depth"
     if not alvos:
         return "REFUSED", "NO_TARGET", "no target qubit declared"
+    dist = distancias(grafo, origem)
     fora, inalcancavel = [], []
     for alvo in alvos:
-        if alvo not in grafo and not any(alvo in n for n in grafo.values()):
+        if alvo not in dist:
             inalcancavel.append(alvo)
             continue
-        menor = min((distancias(grafo, u).get(alvo, 10**9)) for u in grafo)
-        if menor > profundidade:
-            fora.append((alvo, menor))
+        if dist[alvo] > profundidade:
+            fora.append((alvo, dist[alvo]))
     if inalcancavel:
         return 0, "CAUSAL_UNREACHABLE", f"no interaction path to {inalcancavel}"
     if fora:
