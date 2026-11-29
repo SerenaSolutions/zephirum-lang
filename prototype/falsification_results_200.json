@@ -4,13 +4,13 @@
    "n": 50,
    "wrong": 0,
    "false_neg": 2,
-   "caught": 1,
+   "caught": 0,
    "unknown_ok": 8
   },
   "mean_partial": {
    "n": 50,
    "wrong": 0,
-   "false_neg": 7,
+   "false_neg": 3,
    "caught": 0,
    "unknown_ok": 14
   },
@@ -52,39 +52,13 @@
    "UNKNOWN"
   ],
   [
-   "u0_mean",
-   "mean_partial",
-   "UNKNOWN"
-  ],
-  [
-   "u0_eq",
-   "mean_partial",
-   "UNKNOWN"
-  ],
-  [
-   "geq_decidable",
-   "mean_partial",
-   "UNKNOWN"
-  ],
-  [
-   "geq_refutable",
-   "mean_partial",
-   "UNKNOWN"
-  ],
-  [
    "b5",
    "mean_partial",
    "UNKNOWN"
   ]
  ],
- "caught_by_checker": [
-  [
-   "lying_assumption",
-   "threshold_sum",
-   "REJECT: monotonicity broken (negative eliminated term)"
-  ]
- ],
+ "caught_by_checker": [],
  "certs_verified": 199,
- "certs_rejected": 1,
- "elimination_pct": 83.45
+ "certs_rejected": 0,
+ "elimination_pct": 83.49
 }

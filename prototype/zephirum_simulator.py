@@ -135,6 +135,13 @@ def simulate_full(blocks, model="exact"):
         for x in reversed(known):
             s += _F(x)
         b = md.get("bounds", "none")
+        if u == 0:
+            if n == 0:
+                return {"status": "REFUSED", "answer": None, "units": 0,
+                        "detail": "empty mean has no value (par.12)"}
+            exact = Fraction(s, n)
+            return {"status": "DECIDED", "answer": cmp(exact, op, thr),
+                    "units": n, "detail": "full sum / n (all values known)"}
         if b and b != "none":
             lo, hi = (int(v) for v in b.split(".."))
             lo_a = cmp(Fraction(s + u * lo) / n, op, thr)
@@ -149,8 +156,13 @@ def simulate_full(blocks, model="exact"):
                 "detail": "no bounds — nothing to execute"}
 
     if t == "triangular_det":
-        rows = parse_list(md["matrix"].replace(";", ","))
-        m = int(round(len(rows) ** 0.5))
+        raw_rows = [r.strip() for r in md["matrix"].split(";") if r.strip()]
+        M = [parse_list(r) for r in raw_rows]
+        m = len(M)
+        if m == 0 or any(len(row) != m for row in M):
+            return {"status": "REFUSED", "answer": None, "units": 0,
+                    "detail": "determinant requires a SQUARE matrix (par.12)"}
+        rows = [v for row in M for v in row]
         det = _laplace(rows, m)
         return {"status": "DECIDED", "answer": cmp(det, op, thr),
                 "units": m, "detail": "Laplace cofactor expansion"}
@@ -177,7 +189,8 @@ def simulate_full(blocks, model="exact"):
                 "units": units, "detail": "full sort + median"}
 
     if t == "expression":
-        val = eval(md["expr"], {"__builtins__": {}}, {})  # direto vs AST
+        from nexa_core import safe_eval as _safe_eval
+        val = _safe_eval(md["expr"])  # mesma exactidao do motor (par.12)
         return {"status": "DECIDED", "answer": cmp(val, op, thr),
                 "units": 1, "detail": "direct eval vs safe AST walker"}
 

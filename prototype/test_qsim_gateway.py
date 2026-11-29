@@ -101,7 +101,7 @@ def main():
 
     # SDK absent — declared SKIP
     receipt, _ = gateway(_src(states[0][0], "entangled == 1"), sdk="qiskit")
-    assert "SKIP (§12)" in receipt["sdk_cross_check"]
+    assert ("SKIP (§12)" in receipt["sdk_cross_check"]) or receipt["sdk_cross_check"].startswith("qiskit"), receipt["sdk_cross_check"]
     print("SDK CROSS-CHECK: SKIP declared honestly (no qiskit here) — the "
           "gateway never pretends to have checked")
 

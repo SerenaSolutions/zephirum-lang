@@ -179,7 +179,7 @@ def _verify_core(blocks, cert):
 
     if k == "EXACT_MEAN":
         known = parse_list(model["known"])
-        raw_u = _num(model["unknown_count"])
+        raw_u = _num(model.get("unknown_count", "0"))
         if not isinstance(raw_u, int) or raw_u != 0:
             return False, "REJECT: EXACT_MEAN requires unknown_count == 0"
         N = len(known)
@@ -214,7 +214,7 @@ def _verify_core(blocks, cert):
             return True, "ok: interval bound independently recomputed"
         if model.get("type") == "mean_partial":
             known = parse_list(model["known"])
-            raw_u = _num(model["unknown_count"])
+            raw_u = _num(model.get("unknown_count", "0"))
             if not isinstance(raw_u, int) or raw_u < 0:
                 return False, "REJECT: unknown_count must be a non-negative integer"
             u = raw_u
@@ -234,10 +234,12 @@ def _verify_core(blocks, cert):
             exact_hi = Fraction(tot + u * hi) / N
             if not _eq(ev.get("mean_lo"), exact_lo) or not _eq(ev.get("mean_hi"), exact_hi):
                 return False, "REJECT: mean interval mismatch"
-            if answer is True and not exact_lo > thr:
-                return False, "REJECT: lower mean bound does not decide (exact arithmetic)"
-            if answer is False and not exact_hi <= thr:
-                return False, "REJECT: upper mean bound does not refute (exact arithmetic)"
+            a_lo = cmp(exact_lo, op, thr)
+            a_hi = cmp(exact_hi, op, thr)
+            if a_lo != a_hi:
+                return False, "REJECT: interval straddles threshold (must be Z)"
+            if a_lo != answer:
+                return False, "REJECT: answer disagrees with recomputed interval"
             return True, "ok: mean interval independently recomputed"
         return False, "REJECT: INTERVAL_BOUND on unexpected model type"
 

@@ -401,7 +401,7 @@ class NCA:
                                 cmp(exact, op, thr), "EXACT_MEAN",
                                 "ANALYTIC", ev, original=max(N, 1),
                                 required=0, analysis_cost=0.05)
-        if bounds != "none" and u > 0 and op == ">":
+        if bounds != "none" and u > 0:
             lo, hi = bounds.split("..")
             lo, hi = _num(lo), _num(hi)
             if hi < lo:
@@ -411,22 +411,15 @@ class NCA:
             exact_hi = Fraction(tot + u * hi) / N
             self.log("LIMIT", "EXECUTED",
                      "interval arithmetic on %d unknowns in [%s, %s]" % (u, lo, hi))
-            if exact_lo > thr:
+            a_lo = cmp(exact_lo, op, thr)
+            a_hi = cmp(exact_hi, op, thr)
+            if a_lo == a_hi:
                 self.log("LIMIT", "ELIMINATED",
-                         "mean_lo = %s > %s: decided without any evaluation" % (exact_lo, thr))
+                         "both mean extremes agree: decided without any evaluation")
                 ev = {"known_sum": tot, "unknown_count": u, "bounds": [lo, hi],
                       "mean_lo": exact_lo, "mean_hi": exact_hi,
-                      "op": op, "threshold": thr, "mode": "positive"}
-                return self._finish("DECIDED_WITHOUT_EXECUTION", True,
-                                    "INTERVAL_BOUND", "LIMIT", ev,
-                                    original=u, required=0, analysis_cost=0.05)
-            if exact_hi <= thr:
-                self.log("LIMIT", "ELIMINATED",
-                         "mean_hi = %s <= %s: refuted without evaluation" % (exact_hi, thr))
-                ev = {"known_sum": tot, "unknown_count": u, "bounds": [lo, hi],
-                      "mean_lo": exact_lo, "mean_hi": exact_hi,
-                      "op": op, "threshold": thr, "mode": "negative"}
-                return self._finish("DECIDED_WITHOUT_EXECUTION", False,
+                      "op": op, "threshold": thr, "mode": "agreed"}
+                return self._finish("DECIDED_WITHOUT_EXECUTION", a_lo,
                                     "INTERVAL_BOUND", "LIMIT", ev,
                                     original=u, required=0, analysis_cost=0.05)
             self.log("LIMIT", "NOT_CONCLUSIVE",

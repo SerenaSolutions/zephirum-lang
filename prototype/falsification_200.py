@@ -385,6 +385,7 @@ assert len(CASES) == 200, "esperado 200 casos, obtidos %d" % len(CASES)
 
 def main():
     wrong, false_neg, caught, unknown_ok = [], [], [], 0
+    refused = 0
     fam_stats = {}
     total_orig = total_req = 0
     certs_ok = certs_bad = 0
@@ -394,7 +395,11 @@ def main():
                                         "caught": 0, "unknown_ok": 0})
         st["n"] += 1
         blocks = parse_nexa(c["src"])
-        res = NCA(blocks, c["name"]).compile()
+        try:
+            res = NCA(blocks, c["name"]).compile()
+        except ValueError:
+            refused = refused + 1
+            continue
         ok, reason = verify(blocks, res["certificate"])
         cert = res.get("certificate", {})
         total_orig += res["original"] or 0

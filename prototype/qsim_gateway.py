@@ -83,12 +83,28 @@ def gateway(src, sdk=None):
             receipt["sdk_cross_check"] = (
                 "SKIP (§12): %s not installed in this environment" % sdk)
         else:
-            toks = [float(x) for x in blocks["MODEL"]["state"].split(",")]
-            a, b, c, d = toks
-            fl = _float_C(a, b, c, d)
-            receipt["sdk_cross_check"] = (
-                "%s float concurrence C = %.17g (noise around the exact "
-                "value; the certificate remains the stable verdict)" % (sdk, fl))
+            if sdk != "qiskit":
+                receipt["sdk_cross_check"] = (
+                    "SKIP (§12): no independent cross-check implemented for "
+                    "%r — not claimed" % sdk)
+            else:
+                try:
+                    import numpy as _np
+                    from qiskit.quantum_info import Statevector, partial_trace
+                    amps = [float(x) for x in
+                            blocks["MODEL"]["state"].split(",")]
+                    sv = Statevector(amps)
+                    rho = partial_trace(sv, [1]).data
+                    evs = _np.linalg.eigvalsh(rho)
+                    fl = 2.0 * float(_np.sqrt(max(0.0, evs[0] * evs[1])))
+                    import qiskit as _qk
+                    receipt["sdk_cross_check"] = (
+                        "qiskit %s partial-trace concurrence C = %.17g "
+                        "(independent formula: eigenvalues of rho_A)"
+                        % (_qk.__version__, fl))
+                except Exception as e:
+                    receipt["sdk_cross_check"] = (
+                        "qiskit REJECTED the state: %s" % e)
     return receipt, ok
 
 
