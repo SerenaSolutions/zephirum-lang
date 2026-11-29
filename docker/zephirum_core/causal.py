@@ -43,8 +43,8 @@ def alcance_causal(grafo, alvos, profundidade):
         if menor > profundidade:
             fora.append((alvo, menor))
     if inalcancavel:
-        return 0, "CAUSAL_UNREACHABLE", "no interaction path to %s" % inalcancavel
+        return 0, "CAUSAL_UNREACHABLE", f"no interaction path to {inalcancavel}"
     if fora:
         return ("REFUSED", "CAUSAL_REACH_EXCEEDED",
-                "targets outside depth cone: %s" % fora)
+                f"targets outside depth cone: {fora}")
     return 1, "CAUSAL_OK", "all targets inside depth cone"
