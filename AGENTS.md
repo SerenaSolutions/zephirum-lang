@@ -1,23 +1,10 @@
-# AGENTS.md — como agentes trabalham neste repositório
+# AGENTS.md — rules every coding agent reads first
 
-Este repositório é a linguagem ZEPHIRUM (núcleo público). Quem entra, entra por aqui.
-
-## Antes de escrever código
-
-1. Leia `README.md` e confira se o número citado tem comando que o reproduz.
-2. Rode a suíte: `python3 -m pytest -q`. Estado atual e falhas conhecidas ficam em `docs/`.
-3. Se for mexer no núcleo, preserve os invariantes de `.github/copilot-instructions.md`.
-
-## Fluxo (MQO)
-
-1. Intake: resultado esperado + critério de aceitação verificável.
-2. Congelamento: contrato do que muda (campos, vereditos, códigos de erro).
-3. Plano: tarefas com dependência declarada.
-4. Execução isolada: branch própria.
-5. Verificação independente: bateria + falsificação + rota alternativa.
-6. Gate humano: o dono aprova o que é irreversível.
-7. Publicação: link e registro.
-
-## Regra de ouro
-
-Nenhuma afirmação sem comando que a reproduza. Nenhum verde sem suíte executada.
+1. Audit before editing (Regra Zero). No change without reading the file and its tests.
+2. No claim without a receipt, a job id, or a test that reproduces it. Otherwise write "not demonstrated".
+3. Simulation is never reported as hardware. A hash is integrity, never truth.
+4. Trivalent semantics are preserved: 1 / 0 / REFUSED. REFUSED never coerces to 0 or 1.
+5. No fabricated numbers, benchmarks, job ids or results.
+6. Every change ships with tests; a failing test is investigated, never deleted.
+7. Public contracts and receipt formats change only through an RFC.
+8. Run `pytest -q` and the evals before proposing a merge.
