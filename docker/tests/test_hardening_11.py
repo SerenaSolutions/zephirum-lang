@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Testes do Core Hardening 1.1 (frentes A-F). Nenhum teste toca rede."""
 import json
 import os
