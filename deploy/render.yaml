@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: serena-mission-control-executor
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MISSION_TOKEN
+        sync: false
