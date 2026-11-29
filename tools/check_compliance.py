@@ -92,6 +92,7 @@ item("pipeline declara consultas clássicas", "consultas_classicas" in pl, "pipe
 # Documentos que catalogam licenca de TERCEIROS (MIT de action alheia, Apache de outra
 # ferramenta) nao declaram a nossa licenca e ficam fora desta varredura.
 ISENTOS = {
+    "LICENSE_MAP.md",
     "CHANGELOG.md",
     "DEPENDENCIAS_LICENCAS.md",
     "RESPOSTA_AUDITORIA_EXTERNA_2026-11-07.md",
