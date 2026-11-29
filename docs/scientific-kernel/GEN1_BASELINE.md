@@ -29,7 +29,7 @@ States: IMPLEMENTED_AND_TESTED (IT), IMPLEMENTED_NOT_FULLY_TESTED (INT), PARTIAL
 
 ## 4. Dependencies (declared)
 
-`pyproject.toml`: `numpy>=1.26,<3`, `lark>=1.1,<2`, `qiskit>=2.6.1,<3`. Python >= 3.10. License Apache-2.0 (diverges from the earlier BSL/MIT hybrid instruction — founder decision pending).
+`pyproject.toml`: `numpy>=1.26,<3`, `lark>=1.1,<2`, `qiskit>=2.6.1,<3`. Python >= 3.10. License Apache-2.0 (diverges from the earlier BSL/the earlier permissive license hybrid instruction — founder decision pending).
 
 ## 5. Limits already declared by the project
 
