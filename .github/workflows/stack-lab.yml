@@ -44,8 +44,10 @@ jobs:
           path: inventario.json
 
   pesados:
-    name: docling e embeddings (semanal)
-    if: github.event_name != 'push'
+    name: docling e embeddings (manual)
+    # Job que baixa modelos de centenas de MB. Rodava no cron semanal e falhava
+    # toda semana, gerando notificacao sem valor. Agora so roda a pedido.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

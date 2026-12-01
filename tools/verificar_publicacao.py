@@ -61,7 +61,18 @@ def main():
         _, corpo = get(PYPI)
         info = json.loads(corpo)["info"]
         if info["version"] != versao_local:
-            falhas.append(f"PyPI em {info['version']} != pyproject {versao_local}")
+            # Duas divergencias diferentes, com consequencias diferentes:
+            #  - pyproject a frente do PyPI  -> versao em desenvolvimento, ainda nao publicada (aviso)
+            #  - PyPI a frente do pyproject  -> o publicado esta a frente do codigo (falha)
+            def _v(x):
+                try:
+                    return tuple(int(p) for p in str(x).split(".")[:4])
+                except Exception:
+                    return (0,)
+            if _v(info["version"]) > _v(versao_local):
+                falhas.append(f"PyPI em {info['version']} esta a frente do pyproject {versao_local}: o publicado nao corresponde ao codigo")
+            else:
+                print(f"aviso: pyproject {versao_local} ainda nao publicado no PyPI ({info['version']})")
         print(f"versao no PyPI      : {info['version']}")
     except Exception as e:
         falhas.append(f"PyPI inacessivel: {type(e).__name__}")
