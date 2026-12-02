@@ -1,0 +1,24 @@
+#cloud-config
+# Sobe o Stargate numa VM gratuita (Oracle Cloud Always Free, 4 vCPU ARM / 24 GB).
+# Cole este arquivo no campo "Cloud-init script" ao criar a instância Ubuntu 22.04 ARM.
+package_update: true
+packages: [docker.io, docker-compose-v2, git, curl]
+runcmd:
+  - systemctl enable --now docker
+  - usermod -aG docker ubuntu
+  - mkdir -p /opt/stargate && cd /opt/stargate
+  - curl -fsSL https://raw.githubusercontent.com/SerenaSolutions/stargate/main/docker-compose.yml -o docker-compose.yml || true
+  - |
+    cat > /etc/systemd/system/stargate.service <<'UNIT'
+    [Unit]
+    Description=Stargate ZEPHIRUM
+    After=docker.service network-online.target
+    [Service]
+    WorkingDirectory=/opt/stargate
+    ExecStart=/usr/bin/docker compose up
+    ExecStop=/usr/bin/docker compose down
+    Restart=always
+    [Install]
+    WantedBy=multi-user.target
+    UNIT
+  - systemctl daemon-reload && systemctl enable --now stargate

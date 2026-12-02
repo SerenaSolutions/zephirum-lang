@@ -1,0 +1,25 @@
+# Stargate: observabilidade de decisão do pipeline ZEPHIRUM.
+# Prometheus + Grafana + o exportador que lê os recibos.
+services:
+  stargate:
+    image: python:3.12-slim
+    command: >
+      sh -c "pip install --no-cache-dir prometheus-client requests &&
+             python /app/stargate.py"
+    volumes:
+      - ./stargate.py:/app/stargate.py:ro
+    environment:
+      ZQEA_ENDPOINT: "https://base44.app/api/apps/6aa2fd8336c9d7fde0109e47/functions/zqeaVerify"
+    ports: ["9101:9101"]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana-oss:latest
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-zephirum}"
+    ports: ["3000:3000"]
+    restart: unless-stopped
