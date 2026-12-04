@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Space público: verifica recibo Z-QEA chamando o endpoint do projeto."""
 import json, os, urllib.request, gradio as gr
 
