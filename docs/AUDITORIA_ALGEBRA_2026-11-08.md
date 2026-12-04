@@ -2,7 +2,7 @@
 
 **Data:** 08/11/2026 · **Executor da implementação:** Superagent (Antigravity com cota esgotada, HTTP 429)
 **Pré-registro:** `docs/PRE_REGISTRO_ALGEBRA_QPU.json` (selo `34e6fcd020b3aa02`, assinatura ML-DSA-44 verificada)
-**Evidência de hardware:** job `dboh76oqtr0c738crlng`, backend `ibm_marrakesh`, p0 = 0,9720 em 2000 shots
+**Evidência de hardware:** job `dboh76oqtr0c738crlng`, backend `ibm_hw-alpha`, p0 = 0,9720 em 2000 shots
 
 ## Achados
 

@@ -1,6 +1,6 @@
 # Rodada em hardware — 2026-11-13
 
-Job unico na IBM Quantum, backend `ibm_fez`, 2048 shots por circuito.
+Job unico na IBM Quantum, backend `hw-gamma`, 2048 shots por circuito.
 Conta: plano aberto. Estes recibos existem para que qualquer pessoa re-derive o
 veredito a partir das contagens e confira o selo.
 

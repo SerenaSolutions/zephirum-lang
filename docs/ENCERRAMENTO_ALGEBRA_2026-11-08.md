@@ -26,8 +26,8 @@ hardware para provar que a migração funciona.
 
 | Job | Backend | p0 (2000 shots) | Decisão única | Programa de 7 |
 |---|---|---|---|---|
-| `dboh76oqtr0c738crlng` | ibm_marrakesh | 0,9720 | veredito 1 | REFUSED por `FAMILY_EXCEEDS_SHOTS` |
-| `dbohdelt7fqc7387s2n0` | ibm_marrakesh | 0,9870 | veredito 1 | REFUSED por `FAMILY_EXCEEDS_SHOTS` |
+| `dboh76oqtr0c738crlng` | ibm_hw-alpha | 0,9720 | veredito 1 | REFUSED por `FAMILY_EXCEEDS_SHOTS` |
+| `dbohdelt7fqc7387s2n0` | ibm_hw-alpha | 0,9870 | veredito 1 | REFUSED por `FAMILY_EXCEEDS_SHOTS` |
 
 Replicação independente, mesmo resultado. Pré-registro selado antes das duas execuções
 (`docs/PRE_REGISTRO_ALGEBRA_QPU.json`, selo `34e6fcd020b3aa02`, ML-DSA-44 verificável com

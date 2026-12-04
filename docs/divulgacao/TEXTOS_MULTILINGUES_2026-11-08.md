@@ -16,7 +16,7 @@ comunidade técnica reage mal a isso. Um canal por dia.
 | Quantum Paris / grupos francófonos | Francês | — |
 
 Termos que **não** se traduzem, em nenhuma língua: `REFUSED`, `SHA3-256`,
-`ML-DSA-44`, `ibm_marrakesh`, `shots`.
+`ML-DSA-44`, `ibm_hw-alpha`, `shots`.
 
 O que **não** fazer: disparar tudo no mesmo dia; marcar mantenedores em massa;
 encostar no PR #1433 do Qiskit.
@@ -45,7 +45,7 @@ O valor de um recibo não está em quem o emite. Está em quem consegue conferi-
 
 I built a small layer that sits in front of a quantum result and returns three verdicts instead of two: 1, 0, and REFUSED. The third one refuses when the shot budget cannot support the claim, and it propagates that refusal through composed decisions so a program of seven decisions cannot quietly approve on the power of one.
 
-It runs against Qiskit and `ibm_marrakesh`, and the receipts carry a SHA3-256 seal plus an ML-DSA-44 signature.
+It runs against Qiskit and `ibm_hw-alpha`, and the receipts carry a SHA3-256 seal plus an ML-DSA-44 signature.
 
 What I am asking is not attention, it is falsification. Three issues are open, sized for someone who has never seen the codebase:
 
@@ -77,7 +77,7 @@ Casi todo el mundo que puso un circuito en hardware cuántico conoce ese momento
 
 Construí una capa que se coloca delante del resultado y devuelve tres veredictos en vez de dos: 1, 0 y REFUSED. El tercero se activa cuando el presupuesto de shots no alcanza para sostener la afirmación, y se propaga por decisiones compuestas, así que un programa de siete decisiones no puede aprobar en silencio con la potencia de una sola.
 
-Corre sobre Qiskit e `ibm_marrakesh`, con recibos sellados en SHA3-256 y firmados con ML-DSA-44.
+Corre sobre Qiskit e `ibm_hw-alpha`, con recibos sellados en SHA3-256 y firmados con ML-DSA-44.
 
 No pido atención, pido falsación. Hay tres tareas abiertas, dimensionadas para alguien que nunca vio el código: verificar un recibo publicado, correr la batería en una máquina limpia, y leer la documentación buscando afirmaciones que el código no cumple. La tercera es la que más me interesa que alguien me haga.
 
@@ -89,7 +89,7 @@ No pido atención, pido falsación. Hay tres tareas abiertas, dimensionadas para
 
 我做了一层放在结果前面的东西，给出三种判定而不是两种：1、0 和 REFUSED。第三种在采样预算不足以支撑结论时触发，并沿着组合决策向上传播，所以七个决策组成的程序，不会靠其中一个的力量悄悄通过。
 
-它运行在 Qiskit 和 `ibm_marrakesh` 上，回执带 SHA3-256 校验和 ML-DSA-44 签名。
+它运行在 Qiskit 和 `ibm_hw-alpha` 上，回执带 SHA3-256 校验和 ML-DSA-44 签名。
 
 我要的不是关注，是被推翻。仓库里开了三个任务，规模按完全没看过代码的人来定：核验一份已公开的回执、在一台干净机器上跑完整测试、以及读文档挑出代码并不支持的断言。第三个，最希望有人对我做。
 
@@ -101,7 +101,7 @@ No pido atención, pido falsación. Hay tres tareas abiertas, dimensionadas para
 
 結果の手前に置く層を作りました。返す判定は二つではなく三つ、1、0、そして REFUSED です。三つ目は、ショット数の予算が主張を支えられないときに作動し、合成された判断へ伝播します。七つの判断からなるプログラムが、そのうち一つ分の力で黙って承認することはできません。
 
-Qiskit と `ibm_marrakesh` で動作し、記録には SHA3-256 の封印と ML-DSA-44 の署名が付きます。
+Qiskit と `ibm_hw-alpha` で動作し、記録には SHA3-256 の封印と ML-DSA-44 の署名が付きます。
 
 求めているのは注目ではなく反証です。コードを一度も見たことのない人向けの大きさで、三つのタスクを開いています。公開済みの記録を検証する、きれいな環境でテストを走らせる、文書を読んでコードが支えていない記述を探す。三つ目を、誰かに自分へ向けてほしいと思っています。
 
@@ -113,7 +113,7 @@ Wer schon einmal einen Schaltkreis auf echter Quantenhardware laufen ließ, kenn
 
 Ich habe eine Schicht gebaut, die vor dem Ergebnis sitzt und drei Urteile zurückgibt statt zwei: 1, 0 und REFUSED. Das dritte greift, wenn das Shot-Budget die Behauptung nicht tragen kann, und es pflanzt sich durch zusammengesetzte Entscheidungen fort. Ein Programm aus sieben Entscheidungen kann also nicht stillschweigend mit der Kraft einer einzigen zustimmen.
 
-Läuft auf Qiskit und `ibm_marrakesh`, Belege mit SHA3-256-Siegel und ML-DSA-44-Signatur.
+Läuft auf Qiskit und `ibm_hw-alpha`, Belege mit SHA3-256-Siegel und ML-DSA-44-Signatur.
 
 Ich bitte nicht um Aufmerksamkeit, sondern um Widerlegung. Drei Aufgaben sind offen, zugeschnitten auf jemanden, der den Code nie gesehen hat: einen veröffentlichten Beleg prüfen, die Testbatterie auf einer sauberen Maschine laufen lassen, und in der Dokumentation Aussagen suchen, die der Code nicht einlöst. Das Dritte ist das, was ich mir am meisten wünsche.
 
@@ -125,6 +125,6 @@ Quiconque a déjà envoyé un circuit sur du matériel quantique connaît ce mom
 
 J'ai construit une couche placée devant le résultat, qui rend trois verdicts au lieu de deux : 1, 0 et REFUSED. Le troisième se déclenche quand le budget de shots ne peut pas porter l'affirmation, et il se propage dans les décisions composées : un programme de sept décisions ne peut pas approuver en silence grâce à la puissance d'une seule.
 
-Tourne sur Qiskit et `ibm_marrakesh`, reçus scellés en SHA3-256 et signés en ML-DSA-44.
+Tourne sur Qiskit et `ibm_hw-alpha`, reçus scellés en SHA3-256 et signés en ML-DSA-44.
 
 Je ne demande pas de l'attention, je demande d'être réfuté. Trois tâches sont ouvertes, calibrées pour quelqu'un qui n'a jamais vu le code : vérifier un reçu publié, lancer la batterie de tests sur une machine propre, et chercher dans la documentation des affirmations que le code ne tient pas. La troisième, c'est celle que j'aimerais le plus qu'on me fasse.

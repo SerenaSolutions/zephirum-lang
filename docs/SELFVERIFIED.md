@@ -37,14 +37,14 @@ que contradizia o núcleo (`BALANCED_ORACLE`). O núcleo estava certo: quando a
 resposta depende da entrada, não há decisão uniforme a emitir, e recusar é o
 resultado honesto. A tabela foi alinhada ao código.
 
-## Resultado em hardware real (the provider_fez, 2026-10-29)
+## Resultado em hardware real (the hw-gamma, 2026-10-29)
 
 | Oráculo | Veredito | p0 | selfcheck | Lotes | Shots | job_id |
 |---|---|---|---|---|---|---|
 | constante | **1** | 0.992 | 0.969 | 1 | 128 | `internal` |
 | balanceado | **REFUSED** (`BALANCED_ORACLE`) | 0.016 | 0.992 | 1 | 128 | `internal` |
 
-Recibos selados em `experiments/selfcheck_the provider_fez_20261029/`. Custo total: 2 jobs × 5 circuitos × 128 shots, ~44 s de QPU.
+Recibos selados em `experiments/selfcheck_the hw-gamma_20261029/`. Custo total: 2 jobs × 5 circuitos × 128 shots, ~44 s de QPU.
 
 ## Limites honestos
 
@@ -62,6 +62,6 @@ from zyql_selfverified import decide_selfverified
 r = decide_selfverified(kind="const1", n=3, seal_path="selo.json")
 
 # hardware real
-r = decide_selfverified(kind="balanced", n=3, qpu="the provider_fez", seal_path="selo_hw.json")
+r = decide_selfverified(kind="balanced", n=3, qpu="the hw-gamma", seal_path="selo_hw.json")
 print(r.verdict, r.p0, r.selfcheck_p0, r.job_id)
 ```

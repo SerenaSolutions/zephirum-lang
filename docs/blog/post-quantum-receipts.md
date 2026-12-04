@@ -8,7 +8,7 @@ standard) over the same payload, with the *public key embedded in the receipt it
 needs no server, no account, no internet trust anchor.
 
 The signature entropy is itself quantum: a measurement pool taken on the provider hardware
-(`the provider_marrakesh`, sealed with its job id inside the receipt).
+(`the provider_hw-alpha`, sealed with its job id inside the receipt).
 
 Practical notes we learned sealing real hardware rounds:
 
