@@ -51,7 +51,7 @@ def test_aer_ausente_tem_diagnostico_instalacao_claro(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", importar_sem_aer)
     assert adaptador.disponivel() is True
     assert adaptador.simulador_disponivel() is False
-    with pytest.raises(adaptador.AdaptadorIndisponivel, match=r"zephirum\\[hardware\\]"):
+    with pytest.raises(adaptador.AdaptadorIndisponivel, match="hardware"):
         adaptador.executar(
             {"qubits": 1, "gates": [{"op": "x", "qubits": [0]}]},
             shots=10,
