@@ -37,6 +37,28 @@ def test_adaptador_disponivel_neste_ambiente():
     assert adaptador.disponivel() is True
 
 
+def test_aer_ausente_tem_diagnostico_instalacao_claro(monkeypatch):
+    """Qiskit pode existir sem Aer; a falha deve indicar o extra correto."""
+    import builtins
+
+    importar_original = builtins.__import__
+
+    def importar_sem_aer(nome, *args, **kwargs):
+        if nome == "qiskit_aer":
+            raise ModuleNotFoundError("simulado: qiskit_aer ausente")
+        return importar_original(nome, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", importar_sem_aer)
+    assert adaptador.disponivel() is True
+    assert adaptador.simulador_disponivel() is False
+    with pytest.raises(adaptador.AdaptadorIndisponivel, match=r"zephirum\\[hardware\\]"):
+        adaptador.executar(
+            {"qubits": 1, "gates": [{"op": "x", "qubits": [0]}]},
+            shots=10,
+            seed=1,
+        )
+
+
 def test_hadamard_gera_dois_resultados():
     resultado = adaptador.executar({"qubits": 1, "gates": [{"op": "h", "qubits": [0]}]}, shots=2000, seed=7)
     assert set(resultado["contagens"]) == {"0", "1"}
