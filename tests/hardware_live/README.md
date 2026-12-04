@@ -38,7 +38,7 @@ O token é lido exclusivamente de variável de ambiente (`an industry-standard q
 
 - `zca_conformidade_sim.json` — recibos da validação em simulador local (4/4 PASS).
 - `zca_conformidade_live.json` — recibos da validação em hardware real:
-  backend `the provider_fez` (156 qubits), 4 PASS / 0 FLAGGED, com disparo da sentinela
+  backend `the hw-gamma` (156 qubits), 4 PASS / 0 FLAGGED, com disparo da sentinela
   de drift no teste 2 mantendo o veredito (2026-10-13).
 - `zca_live_20261013.log` — log de execução da rodada live.
 

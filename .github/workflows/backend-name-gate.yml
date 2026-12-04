@@ -1,0 +1,17 @@
+name: Portão de privacidade — nomes de backend
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  portao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar prosa pública
+        run: python3 tools/check_backend_names.py

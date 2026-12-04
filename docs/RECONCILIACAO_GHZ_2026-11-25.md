@@ -6,9 +6,9 @@ optimization_level=2 for the Heron device.
 
 | Number in the repo | Source | Shots | Status |
 |---|---|---|---|
-| 0.977 | CHANGELOG Rodada C, ibm_kingston | 256 | historical, small-sample |
+| 0.977 | CHANGELOG Rodada C, ibm_hw-beta | 256 | historical, small-sample |
 | 0.9131 | docs/PROVA_DE_FOGO.md, GHZ n=3 | not recorded | historical |
-| **0.9595** | **this run, ibm_fez, job dc355a6q4uuc73a6aed0** | **2048** | **canonical** |
+| **0.9595** | **this run, hw-gamma, job dc355a6q4uuc73a6aed0** | **2048** | **canonical** |
 
 The two old numbers disagreed because they came from different rounds, devices and
 sample sizes. Neither was wrong; both were unlabelled. The canonical figure is now the

@@ -18,7 +18,7 @@ REFUSED e necessario exatamente onde o binario erra por design.
 
 ## 2. Os experimentos sao reproduziveis? (verificados do zero)
 
-O job QEC da Rodada F-rev (internal, the provider_kingston, 2048 shots)
+O job QEC da Rodada F-rev (internal, the provider_hw-beta, 2048 shots)
 foi REABERTO e recomputado a partir das contagens cruas, independentemente do
 recibo selado:
 - controle (|0> + X, sem codigo): 2034/2048 = erro fisico 99,32%

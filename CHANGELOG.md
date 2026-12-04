@@ -112,7 +112,7 @@ Estado local: 42/42 CONFORMANTE.
 `experiments/prova_de_fogo.py` + `experiments/verificar_prova_de_fogo.py` + `docs/PROVA_DE_FOGO.md`.
 Duas medidas independentes no hardware (interferência decide a classe, leitura direta
 decide o valor), porta de integridade GHZ vetando o dispositivo, e recusa declarada
-dentro da banda de Hoeffding. Primeira execução em the provider_marrakesh, job internal,
+dentro da banda de Hoeffding. Primeira execução em the provider_hw-alpha, job internal,
 1024 shots, eps=0.05: const-0 -> 0, const-1 -> 1, balanceado -> REFUSED(BALANCED_ORACLE),
 GHZ fidelidade 0.9131, recibo selado e31b3295. O verificador recomputa o selo e reconfere
 cada veredito pelos counts crus; recibo adulterado é reprovado.
@@ -254,7 +254,7 @@ Testes: `tests/test_oracle_id.py` cobre 8 máscaras BV, 3 períodos Simon + caso
 
 ### Validado
 - Bateria de 1000 execuções por app (8 apps, 8.000 no total): 0 erros.
-- Rodada no silício (the provider_marrakesh, 256 shots, n=2): const-1 → 1, const-0 → 0,
+- Rodada no silício (the provider_hw-alpha, 256 shots, n=2): const-1 → 1, const-0 → 0,
   paridade → REFUSED. 3/3 conforme esperado, 6s de QPU.
 
 ## [2.3.1] - 2026-11-01
@@ -283,7 +283,7 @@ Testes: `tests/test_oracle_id.py` cobre 8 máscaras BV, 3 períodos Simon + caso
   selado e declaracao no protocolo).
 
 ### Base empirica
-Rodada I (the provider_marrakesh, job `internal`): revival 0.2382 contra banda 0.0520
+Rodada I (the provider_hw-alpha, job `internal`): revival 0.2382 contra banda 0.0520
 (4.6x), controle sem revival (0.0209) — memoria detectada em silicio real.
 
 ## [2.2.1] - 2026-10-31
@@ -298,16 +298,16 @@ Rodada I (the provider_marrakesh, job `internal`): revival 0.2382 contra banda 0
 
 ### Adicionado
 - `Q-ROUTE`: busca quantica de rotas dentro da linguagem, executada em QPU real
-  (`the provider_kingston`, job `internal`) com recibo de hardware.
+  (`the provider_hw-beta`, job `internal`) com recibo de hardware.
 - `ZYQL Quantum Console`: interface do Q-ROUTE com execucao em QPU.
 
 ### Experimentos (rodadas seladas)
 - Rodada D (matriz de reprodutibilidade em 3 QPUs): fechada, 6 jobs DONE
-  (`the provider_fez` + `the provider_marrakesh`), vereditos identicos entre as QPUs.
+  (`the hw-gamma` + `the provider_hw-alpha`), vereditos identicos entre as QPUs.
 - Rodada I (gate de memoria do ruido, medida BLP): protocolo pre-registrado antes
   do disparo; revival de distancia de traco na variante com memoria
   (0.2382 vs banda 0.0520, 4.6x a banda) e ausencia de revival no controle sem
-  memoria (0.0209 <= banda). Veredito `1: MEMORIA DETECTADA` em `the provider_marrakesh`
+  memoria (0.0209 <= banda). Veredito `1: MEMORIA DETECTADA` em `the provider_hw-alpha`
   (job `internal`), com a consequencia declarada: a banda Hoeffding
   nao e automaticamente valida nessa profundidade de dispositivo.
 
@@ -446,7 +446,7 @@ All notable changes to the ZEPHIRUM language are documented here.
   dispositivo decoerido => REFUSED SEM gastar oráculo, modo `REFUSED_DEVICE_DECOHERED`.
 - **Cadeia de proveniência**: recibos do runtime selam o selo do anterior
   (`previous_seal`) + `verify_chain([...])`. Ledger tamper-evidente de rodadas.
-- **RODADA C no a production superconducting QPU the provider_kingston** (jobs internal / internal,
+- **RODADA C no a production superconducting QPU the provider_hw-beta** (jobs internal / internal,
   256 shots, epsilon=0.05): porta GHZ fidelidade **0.977 → dispositivo confiável**;
   DJ adaptativo **EXATO**: const-1 p0=0.9922→1, const-0 p0=1.0000→0, balanceado p0=0.0039→REFUSED.
   Recibo ML-DSA-44 **encadeado** no selo da Rodada B: experiments/round_c_receipt.json.
@@ -478,24 +478,24 @@ All notable changes to the ZEPHIRUM language are documented here.
 
 ## [1.7.4] - 2026-10-23
 ### Added
-- **Rodada B executada — lacuna de shots baixos FECHADA**: bateria Deutsch-Jozsa n=3 trivalente no a production superconducting QPU `the provider_kingston` (conta independente, backend distinto da Rodada A) em 64, 128, 256 e 384 shots. Vereditos trivalentes (1/0/REFUSED) **EXATOS em todos os níveis**, inclusive 64 shots (abaixo da previsão teórica de 82). Protocolo Estatístico ZYQL agora validado em hardware no intervalo completo [64, 16384] shots. Recibo ML-DSA-44 + entropia quântica: `experiments/round_b_receipt.json` (veredito `RODADA_B_VERIFICADA_TRIVALENTE_EXATO`).
+- **Rodada B executada — lacuna de shots baixos FECHADA**: bateria Deutsch-Jozsa n=3 trivalente no a production superconducting QPU `the provider_hw-beta` (conta independente, backend distinto da Rodada A) em 64, 128, 256 e 384 shots. Vereditos trivalentes (1/0/REFUSED) **EXATOS em todos os níveis**, inclusive 64 shots (abaixo da previsão teórica de 82). Protocolo Estatístico ZYQL agora validado em hardware no intervalo completo [64, 16384] shots. Recibo ML-DSA-44 + entropia quântica: `experiments/round_b_receipt.json` (veredito `RODADA_B_VERIFICADA_TRIVALENTE_EXATO`).
 - Scripts da rodada no repositório: `experiments/round_b_battery.py` (submissão) e `experiments/round_b_analyze.py` (análise + selagem v2).
 - Documentação atualizada: `docs/ZYQL_STATISTICAL_PROTOCOL.md` (seção Rodada B + proposta concluída), `docs/PROOFS.md` (índice de evidências com a lacuna fechada).
 
 ## [1.7.3] - 2026-10-22
 ### Added
-- Validação do Protocolo Estatístico ZYQL em Hardware Real (a production superconducting QPU `the provider_fez`, Rodada A): sweep de 512 a 16384 shots no Deutsch-Jozsa $n=3$ trivalente com 100% de acerto (3/3 casos em todos os 6 níveis), zero recusa espúria e $p(000) \ge 0.9977$ para constantes / $\le 0.0024$ para balanceado. Veredicto **VALIDADO** no intervalo [512, 16384] com recibo selado SHA3-256 (`experiments/refusal_receipt.json`).
+- Validação do Protocolo Estatístico ZYQL em Hardware Real (a production superconducting QPU `the hw-gamma`, Rodada A): sweep de 512 a 16384 shots no Deutsch-Jozsa $n=3$ trivalente com 100% de acerto (3/3 casos em todos os 6 níveis), zero recusa espúria e $p(000) \ge 0.9977$ para constantes / $\le 0.0024$ para balanceado. Veredicto **VALIDADO** no intervalo [512, 16384] com recibo selado SHA3-256 (`experiments/refusal_receipt.json`).
 - Documentação da lacuna aberta abaixo de 512 shots em `docs/ZYQL_STATISTICAL_PROTOCOL.md` e proposta da Rodada B (sweep 16..256 shots).
 - Atualização do índice de provas de conceito em `docs/PROOFS.md` (seção do problema com links para `docs/PROBLEM.md` e `experiments/refusal_receipt.json`).
 
 ## [1.7.2] - 2026-10-21
 ### Added
-- Problem solved: minimum shots for reliable trivalent decisions measured on a production superconducting QPU the provider_fez (Rodada A, 18/18 correct at 512..16384, protocol VALIDADO) — docs/PROBLEM.md, docs/ZYQL_STATISTICAL_PROTOCOL.md §6, experiments/refusal_receipt.json (sealed)
+- Problem solved: minimum shots for reliable trivalent decisions measured on a production superconducting QPU the hw-gamma (Rodada A, 18/18 correct at 512..16384, protocol VALIDADO) — docs/PROBLEM.md, docs/ZYQL_STATISTICAL_PROTOCOL.md §6, experiments/refusal_receipt.json (sealed)
 - Hello World canônico da linguagem: forma `(hello)` no núcleo Lisp, exemplo `examples/hello_world.zph` selado (Z-QEA).
 
 ## [1.7.2] - 2026-10-21
 ### Added
-- Rodada 6 — HARDWARE REAL (a production superconducting QPU the provider_marrakesh, job internal,
+- Rodada 6 — HARDWARE REAL (a production superconducting QPU the provider_hw-alpha, job internal,
   512 shots, laboratório próprio): bateria ZYQL completa no silicio — DJ
   trivalente (1/0/REFUSED), palavras de tracado S3 (B_R B_S)^2 -> |01> vs
   (B_S B_R)^2 -> |10> — divergencia nao-abeliana medida no hardware — e Grover
@@ -544,7 +544,7 @@ All notable changes to the ZEPHIRUM language are documented here.
 - S3 qutrit miniature (experiments/): braiding non-commutativity and 3-channel
   fusion space (qutrit-in-qubits), noiseless with exact-zero deviation vs theory
   (canonical rational arithmetic) and verified on real hardware: a production superconducting QPU
-  the provider_fez, jobs internal and internal; full ZYQL
+  the hw-gamma, jobs internal and internal; full ZYQL
   trivalent battery 3/3 PASS on hardware (receipt sealed in
   experiments/s3_qutrit_full_receipt.json). Scientific sweep of 26 circuits
   (job internal) submitted; harvest pending.
@@ -614,7 +614,7 @@ All notable changes to the ZEPHIRUM language are documented here.
 - `qif` quantum conditional (controlled-X decomposition, no collapse) - verified: Bell 1/2+1/2.
 - First-class quantum types (`qbit`/`zyqbit`) with static no-cloning rejection.
 - Native neural statement `zyql_rag`: docs -> BM25 -> translator -> interference gate -> receipt.
-- Hardware confrontation vs textbook an industry-standard quantum SDK (job internal, the provider_fez): depth 2 / 0 two-qubit gates vs depth 10 / 3 CZ, both decide correctly.
+- Hardware confrontation vs textbook an industry-standard quantum SDK (job internal, the hw-gamma): depth 2 / 0 two-qubit gates vs depth 10 / 3 CZ, both decide correctly.
 
 ## [1.0.0] - 2026-10-11
 ### Added
