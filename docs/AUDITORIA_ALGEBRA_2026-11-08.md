@@ -2,7 +2,7 @@
 
 **Data:** 08/11/2026 · **Executor da implementação:** Superagent (Antigravity com cota esgotada, HTTP 429)
 **Pré-registro:** `docs/PRE_REGISTRO_ALGEBRA_QPU.json` (selo `34e6fcd020b3aa02`, assinatura ML-DSA-44 verificada)
-**Evidência de hardware:** job `dboh76oqtr0c738crlng`, backend `ibm_hw-alpha`, p0 = 0,9720 em 2000 shots
+**Evidência de hardware:** job `job-7e582cfb4644`, backend `ibm_hw-alpha`, p0 = 0,9720 em 2000 shots
 
 ## Achados
 
@@ -36,6 +36,6 @@ externa por terceiro.
 | 1. Missão escrita | concluída (`docs/MISSAO_ALGEBRA_TRIVALENTE.md`) |
 | 2. Implementação | concluída por mim; Antigravity bloqueado por cota até ~14/11 |
 | 3. Auditoria | concluída, 1 defeito crítico corrigido (A1) |
-| 4. QPU IBM | concluída, job `dboh76oqtr0c738crlng`, 6/6 previsões confirmadas |
+| 4. QPU IBM | concluída, job `job-7e582cfb4644`, 6/6 previsões confirmadas |
 | 5. Devolver ao Antigravity | **bloqueada** (429, reset em ~141 h) |
 | 6. Segunda auditoria | pendente da etapa 5 |
