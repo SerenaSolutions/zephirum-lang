@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Exportador Prometheus do pipeline de decisão ZEPHIRUM."""
 import os, time, requests
 from prometheus_client import start_http_server, Counter, Gauge
