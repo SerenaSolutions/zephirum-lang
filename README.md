@@ -75,6 +75,8 @@ beyond the published receipts.
 > (FIPS, dependências, pacotes de terceiros) está em [docs/FACTS.md](docs/FACTS.md).
 > Em caso de divergência com resumos automáticos ou posts de terceiros, essa página prevalece.
 
+> **Qiskit adapter:** installation, supported operations, local simulation and hardware limitations are documented in [docs/INTEGRACAO_QISKIT.md](docs/INTEGRACAO_QISKIT.md).
+
 ## What it is
 
 ZEPHIRUM is a quantum programming language and runtime for auditable decisions.
