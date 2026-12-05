@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: instalar e subir ollama
-        uses: ai-action/setup-ollama@798483f55e7466b967eee0627554aa3d0e0f3279
+        uses: ai-action/setup-ollama@9865531c375e54c1dd1dd467c207c0ae3e98ab77
         with:
           model: ${{ inputs.modelo }}
 
