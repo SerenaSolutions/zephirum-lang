@@ -26,7 +26,7 @@ probability; it decides against a DECLARED noise band δ:
 | p̂ ≥ 1 − δ | 1 (balanced) |
 | δ < p̂ < 1 − δ | REFUSED |
 
-Live receipts (the provider_fez, job internal, n = 2048):
+Live receipts (the hw-gamma, job internal, n = 2048):
 DJ constant: p(000) = 0.9844 ⇒ p̂ ≈ 0.016 ≤ 0.15 ⇒ verdict 0 (PASS);
 DJ balanced: p̂ = 0.9531 ≥ 0.85 ⇒ verdict 1 (PASS).
 
@@ -47,7 +47,7 @@ The reference suite uses n = 2048 ⇒ ≥ 70× the minimum; margins are declared
 ## 4. Band calibration rule
 
 δ must exceed the device noise floor by a declared factor:
-δ ≥ k · q_max, with k = 7.5 observed (q ≈ 0.016–0.02 readout floor on the provider_fez, δ = 0.15).
+δ ≥ k · q_max, with k = 7.5 observed (q ≈ 0.016–0.02 readout floor on the hw-gamma, δ = 0.15).
 If calibration shows q_max > δ/3, the suite MUST widen δ (and re-declare it) or REFUSED
 must absorb the difference. The band is a property of the receipt, never of an assumption.
 
@@ -60,7 +60,7 @@ session window; cross-session claims require a fresh calibration receipt.
 
 ## 6. Validação em hardware
 
-Em 2026-10-22, a Rodada A de testes empíricos executou uma varredura de shots no processador quântico **a production superconducting QPU (`the provider_fez`)** (laboratório de teste, sem endosso institucional). O recibo selado em [`experiments/refusal_receipt.json`](../experiments/refusal_receipt.json) (SHA3-256 `92b27f730b79cfd4b732e6c70fb90fd4dbb8dcad52ef1cc1f26d1242ab53e737`) documenta os seguintes resultados medidos:
+Em 2026-10-22, a Rodada A de testes empíricos executou uma varredura de shots no processador quântico **a production superconducting QPU (`the hw-gamma`)** (laboratório de teste, sem endosso institucional). O recibo selado em [`experiments/refusal_receipt.json`](../experiments/refusal_receipt.json) (SHA3-256 `92b27f730b79cfd4b732e6c70fb90fd4dbb8dcad52ef1cc1f26d1242ab53e737`) documenta os seguintes resultados medidos:
 
 ### Jobs e níveis de shots testados (Deutsch-Jozsa n=3, 1 chamada de oráculo)
 - **512 shots:** job `internal` — Acerto 3/3 (100%), recusa espúria: 0
@@ -82,10 +82,10 @@ Em 2026-10-22, a Rodada A de testes empíricos executou uma varredura de shots n
 
 ### Limitações honestas e lacunas abertas
 1. **Lacuna no limite inferior real:** Como a varredura da Rodada A iniciou em 512 shots, o ponto exato de inflexão (entre 29 e 512 shots) onde o ruído de hardware começa a degradar a decisão trivalente não foi medido. O limite inferior empírico exato permanece uma **lacuna aberta**.
-2. **Escopo do algoritmo e hardware:** A validação cobre apenas o algoritmo Deutsch-Jozsa $n=3$ em um único backend quântico (**a production superconducting QPU `the provider_fez`**).
+2. **Escopo do algoritmo e hardware:** A validação cobre apenas o algoritmo Deutsch-Jozsa $n=3$ em um único backend quântico (**a production superconducting QPU `the hw-gamma`**).
 
 ### Próximos passos (Rodada B — EXECUTADA)
-A Rodada B foi executada (ver seção seguinte) e **fechou a lacuna**: vereditos exatos em 64, 128, 256 e 384 shots no `the provider_kingston`. O limiar empírico de confiabilidade fica abaixo de 64 shots; níveis inferiores (8 a 32) permanecem não medidos — abaixo da previsão teórica de 29 shots, sem relevância operacional.
+A Rodada B foi executada (ver seção seguinte) e **fechou a lacuna**: vereditos exatos em 64, 128, 256 e 384 shots no `the provider_hw-beta`. O limiar empírico de confiabilidade fica abaixo de 64 shots; níveis inferiores (8 a 32) permanecem não medidos — abaixo da previsão teórica de 29 shots, sem relevância operacional.
 
 ---
 
@@ -93,7 +93,7 @@ A Rodada B foi executada (ver seção seguinte) e **fechou a lacuna**: vereditos
 
 A Rodada A declarou a lacuna abaixo de 512 shots como não verificada. A Rodada B
 fechou a lacuna: a mesma bateria Deutsch-Jozsa n=3 (const-1, const-0, balanceado)
-no **a production superconducting QPU the provider_kingston** (backend distinto do the provider_fez da Rodada A, conta
+no **a production superconducting QPU the provider_hw-beta** (backend distinto do the hw-gamma da Rodada A, conta
 independente) em **64, 128, 256 e 384 shots**.
 
 Resultado: **vereditos trivalentes EXATOS em todos os níveis**, inclusive 64 shots

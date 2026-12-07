@@ -15,7 +15,7 @@ States: IMPLEMENTADO / TESTADO / ESPECIFICACAO / EXPERIMENTAL / BLOQUEADO / NAO_
 | 5 | Merge queue | 23 open PRs, several stacked | Fixed order 132, 131, 130, 120, 119, then Dependabot batch; never parallel | chief-architect | BLOQUEADO (checks) |
 | 6 | Agent team | 9 profiles exist, Copilot agents are paid | Profiles stay ESPECIFICACAO; operation via AGENT_PROMPTS.md in plain Copilot Chat | chief-architect | ESPECIFICACAO |
 | 7 | Internal algorithm WPs | Issues #146-#151 open without owner | Owners assigned in section 3 | chief-architect | ESPECIFICACAO |
-| 8 | IBM job db85b0gr1c5c738lostg | Token expired, new secret not in sandbox | Stays BLOQUEADO; no result reported until the credential authenticates | quantum-engineer | BLOQUEADO |
+| 8 | IBM job job-cd4624f93d74 | Token expired, new secret not in sandbox | Stays BLOQUEADO; no result reported until the credential authenticates | quantum-engineer | BLOQUEADO |
 | 9 | Isthmus submission | Parser required lowercase `- [x]` | RESOLVED: #1479 closed, bot opened PR #1480 | evidence-engineer | IMPLEMENTADO |
 | 10 | CLA Assistant | Not installed; proposal pending | Skipped under the free-plan Copilot decision; revisit only if a contributor needs it | security-engineer | ESPECIFICACAO |
 | 11 | Core Hardening 1.1 | Six fronts implemented, contract changes pending | PR #153 awaits independent review; contract changes in RFC-001 #154 | security-engineer | TESTADO (51 passed) |

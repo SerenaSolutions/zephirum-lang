@@ -56,7 +56,7 @@ Implementado em `src/zyql_quantum_gate.py` (`_trivalent`) e orquestrado por `src
 4. **Filtros Pré-Oráculo (0 chamadas de oráculo)**: `ghz_integrity` recusa se fidelidade GHZ < 0.80 (`REFUSED_DEVICE_DECOHERED`); `memory_revival_gate` recusa se detectar ruído não Markoviano (`NOISE_HAS_MEMORY`).
 
 ### Integração Qiskit e Encadeamento de Recibos
-- **Qiskit**: Presente em `src/qroute/hardware.py` (circuitos Grover, transpilação e submissão via `SamplerV2`, `AerSimulator`, `FakeMarrakesh`); `src/zyql_protocols.py` (P-08/P-10); `src/zyql_selfverified.py` (espelho C†); `src/zyql_witness.py` (TVD e `Statevector`); `src/zyql_auditkit.py`; `src/zyql_oracle_id.py`; `src/zyql_world3.py` e `src/zyql_worldscale.py`.
+- **Qiskit**: Presente em `src/qroute/hardware.py` (circuitos Grover, transpilação e submissão via `SamplerV2`, `AerSimulator`, `Fakehw-alpha`); `src/zyql_protocols.py` (P-08/P-10); `src/zyql_selfverified.py` (espelho C†); `src/zyql_witness.py` (TVD e `Statevector`); `src/zyql_auditkit.py`; `src/zyql_oracle_id.py`; `src/zyql_world3.py` e `src/zyql_worldscale.py`.
 - **Encadeamento de Recibos**:
    - `src/zyql_runtime.py`: `previous_seal` injetado no payload do recibo e selado em SHA3-256; verificado por `verify_chain()`.
    - `src/zqea_sig.py`: `prev_sha3` assinado pós-quanticamente com ML-DSA-44 via `cadeia()` e `verificar_cadeia()`.
