@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: autenticar aws
         if: env.AWS_SECRET != ''
-        uses: aws-actions/configure-aws-credentials@v6.3.0
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
