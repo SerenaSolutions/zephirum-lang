@@ -56,9 +56,31 @@ def _sdk():
         import qiskit  # noqa: F401  (importacao preguicosa e proposital)
     except Exception as erro:  # pragma: no cover - depende do ambiente
         raise AdaptadorIndisponivel(
-            "SDK externo nao instalado. Instale com: pip install 'zephirum[ecossistema]'"
+            "SDK Qiskit nao instalado. Instale com: pip install zephirum"
         ) from erro
     return qiskit
+
+
+def simulador_disponivel() -> bool:
+    """Diz se Qiskit Aer esta disponivel para simulacao local."""
+    try:
+        _sdk()
+        from qiskit_aer import AerSimulator  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def _aer_simulator():
+    """Carrega Aer sob demanda e explica a dependencia opcional ausente."""
+    try:
+        from qiskit_aer import AerSimulator
+    except Exception as erro:  # pragma: no cover - depende do ambiente
+        raise AdaptadorIndisponivel(
+            "Qiskit Aer nao instalado. Para simulacao local, instale com: "
+            "pip install 'zephirum[hardware]'"
+        ) from erro
+    return AerSimulator
 
 
 def validar(programa: dict[str, Any]) -> dict[str, Any]:
@@ -149,7 +171,7 @@ def executar(programa: dict[str, Any], shots: int = 1024, seed: int = 0) -> dict
         raise ProgramaInvalido("seed deve ser inteiro nao negativo")
 
     from qiskit import transpile
-    from qiskit_aer import AerSimulator
+    AerSimulator = _aer_simulator()
 
     circuito = construir(programa)
     medicao = circuito.copy()
