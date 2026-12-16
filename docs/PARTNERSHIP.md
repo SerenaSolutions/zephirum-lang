@@ -7,7 +7,7 @@ track stands. Maintained by the house; updated as tracks move.
 
 - The only repository on GitHub tagged/finding for **"trivalent decision"** —
   the auditable-quantum-decision niche is unclaimed (search verified).
-- Real-hardware verification with citable job IDs (a production superconducting QPU `the provider_fez`) and
+- Real-hardware verification with citable job IDs (a production superconducting QPU `the hw-gamma`) and
   sealed receipts (Z-QEA, SHA3-256) — reproducibility as a first-class feature.
 - Permanent deposit: Zenodo DOI 10.5281/zenodo.23632019 (code Apache-2.0).
 - Community pipeline already in motion: PRs to QOSF

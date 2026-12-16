@@ -114,7 +114,7 @@ Relatório público: <https://zephirum.vercel.app/validacao>
 
 ### 4.3 Execução em QPU (registro anterior)
 
-Job `dbouacgou4as73csnbb0` em `ibm_marrakesh`, 2.048 tiros: constante com p₀ = 0,978,
+Job `job-3ab2d7a058a1` em `ibm_hw-alpha`, 2.048 tiros: constante com p₀ = 0,978,
 balanceada com p₀ = 0,0073. **Uma execução por circuito.** Sustenta que o dispositivo
 se comportou como esperado naquela janela; não sustenta desempenho, nem repetibilidade,
 nem estatística.

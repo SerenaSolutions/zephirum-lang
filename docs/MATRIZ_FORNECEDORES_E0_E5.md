@@ -8,7 +8,7 @@ Nenhum fornecedor e apresentado como integrado so porque aceita uma linguagem.
 
 | Fornecedor | Nivel | Evidencia no projeto | Bloqueio | Proximo passo |
 | --- | --- | --- | --- | --- |
-| IBM Qiskit | E3 (E4 parcial) | 4 PASS no ibm_fez, SHA3 conferido | job_id amarrado depois da execucao (proveniencia reconstruida) | capturar job_id na submissao e assinar o recibo |
+| IBM Qiskit | E3 (E4 parcial) | 4 PASS no hw-gamma, SHA3 conferido | job_id amarrado depois da execucao (proveniencia reconstruida) | capturar job_id na submissao e assinar o recibo |
 | IBM Quantum (hardware) | E3 | rodada Bell 4096 tiros, paridade 0,9446 | cota do plano open e fila | proximo experimento com mitigacao de leitura |
 | PennyLane | E2 | mesmo Bell em default.qubit, paridade 1,0000 | sem QPU propria | comparar apos mitigacao |
 | Cirq | E2 | Deutsch-Jozsa identico ao Qiskit (paridade 1e-9) | sem hardware Google | manter como referencia |

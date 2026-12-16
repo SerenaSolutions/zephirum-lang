@@ -1,6 +1,6 @@
 # Plano das próximas etapas — parceria agente coordenador + Antigravity
 **Data:** 07/11/2026 · **Autoria:** agente coordenador, com proposta do agente de engenharia (Antigravity CLI 1.5.3)
-**Estado de partida, medido:** 147 testes verdes; 6 inconsistências documentadas (5 conferidas por mim, todas reais); pipeline de 9 etapas funcionando em simulação com recibo encadeado; PR #54 travado por empacotamento e por branch defasado; job de QPU `dbnqhi8ou4as73b4vu00` na fila da IBM há mais de uma hora, cota de 460 s intacta.
+**Estado de partida, medido:** 147 testes verdes; 6 inconsistências documentadas (5 conferidas por mim, todas reais); pipeline de 9 etapas funcionando em simulação com recibo encadeado; PR #54 travado por empacotamento e por branch defasado; job de QPU `job-926de28737e6` na fila da IBM há mais de uma hora, cota de 460 s intacta.
 
 ---
 
@@ -50,7 +50,7 @@
 
 | Entrega | Aceite numérico |
 |---|---|
-| Coletar o job `dbnqhi8ou4as73b4vu00` e aplicar a regra pré-registrada | p(101) ≥ 0,50 → veredito 1; abaixo → REFUSED, sem maquiagem |
+| Coletar o job `job-926de28737e6` e aplicar a regra pré-registrada | p(101) ≥ 0,50 → veredito 1; abaixo → REFUSED, sem maquiagem |
 | Repetir em um segundo backend | 2 backends, 2 recibos, comparados lado a lado |
 | Recibo com as três métricas de sistema | qubits programáveis, profundidade transpilada, throughput, todos preenchidos |
 

@@ -1,7 +1,7 @@
 # WORLD-3 — rodada revisada pela auditoria Nemotron (2026-10-29)
 
 Pre-registro selado ANTES da execucao (protocolo + bandas + regra de agregacao).
-Backend: the provider_marrakesh. 3 repeticoes independentes, 8192 shots, optimization_level=3,
+Backend: the provider_hw-alpha. 3 repeticoes independentes, 8192 shots, optimization_level=3,
 controle SPAM por circuito idle, profundidade e portas 2q no recibo.
 
 | Protocolo | Metricas (3 reps) | Veredito agregado |

@@ -17,13 +17,13 @@ producing verdicts: 1 (permitted, dominant-zero), 0 (forbidden, dominant-nonzero
 (balanced / no dominance). The threshold theory for n=3 predicts exact verdicts above ~29-82 shots
 (P=|a|^2 etc.); see docs/ZYQL_STATISTICAL_PROTOCOL.md.
 
-**3. Hardware validation.** Round A (512-16384 shots, the provider_fez) and Round B (64-384 shots,
-the provider_kingston; jobs internal, internal, internal,
+**3. Hardware validation.** Round A (512-16384 shots, the hw-gamma) and Round B (64-384 shots,
+the provider_hw-beta; jobs internal, internal, internal,
 internal): exact trivalent verdicts at every shot level, including 64 shots. Cross-language
 agreement (an industry-standard quantum SDK, OpenQASM 3, another quantum SDK, a differentiable quantum SDK, a cloud quantum service) is exact in simulation.
 
 **4. Sealing.** Each round is sealed: SHA3-256 over canonical JSON + ML-DSA-44 signature; entropy
-attestation from an the provider measurement pool (job internal, the provider_marrakesh).
+attestation from an the provider measurement pool (job internal, the provider_hw-alpha).
 
 **5. Limitations.** Research prototype; classical-layer parser is minimalist; hardware claims are
 reproducible with any a production superconducting QPU open-plan account (credentials cannot ship with artifacts by design).

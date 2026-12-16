@@ -26,7 +26,7 @@ Registro: `h2_qpu_testimony_20261016/` · maturidade EXPERIMENTAL
 | Hardware medido (eletrônica) | -1.7862 Ha · delta +0.0652 Ha |
 | FCI independente (PySCF) | -1.8427 Ha · delta +0.0565 Ha |
 | Veredito | VALIDADO_DENTRO_TOLERANCIA (±0.10 Ha pré-registrado) |
-| Execução | ibm_marrakesh · job_id db9agfgc77vs73815bgg · 3 circuitos × 400 shots |
+| Execução | ibm_hw-alpha · job_id db9agfgc77vs73815bgg · 3 circuitos × 400 shots |
 
 As duas rotas clássicas divergem em 0.0087 Ha (coeficientes publicados vs FCI no geométrico
 exato); ambas ficam dentro da tolerância. Ponto aberto registrado, não mascarado.

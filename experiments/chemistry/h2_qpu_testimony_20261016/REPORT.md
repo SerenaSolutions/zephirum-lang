@@ -17,7 +17,7 @@ hardware só no resíduo, selar recibo com job_id + backend + shots.
 
 ## Execução
 - 3 circuitos × 400 shots (bases Z, X, Y), vetor fundamental exato (StatePreparation 2 qubits)
-- backend: ibm_marrakesh · job_id: db9agfgc77vs73815bgg · shots totais: 1200
+- backend: ibm_hw-alpha · job_id: db9agfgc77vs73815bgg · shots totais: 1200
 - Contagens Z dominadas pelo setor esperado (380/400)
 - Expectativas XX/YY medidas: -0.265 / -0.230 (previsto: -0.2277)
 

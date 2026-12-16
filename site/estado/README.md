@@ -7,7 +7,7 @@ Todo número da página vem de recibo. Nada é digitado à mão.
 
 ## Fontes
 
-- `dados/recibo_hardware_20261114T164802.json` — execução em QPU (`ibm_fez`), Deutsch-Jozsa
+- `dados/recibo_hardware_20261114T164802.json` — execução em QPU (`hw-gamma`), Deutsch-Jozsa
   constante e balanceado, 4096 disparos, com bloco de calibração e job ids.
 - `dados/envelope_largura.json` — GHZ de 10 a 100 qubits, 1024 disparos, medindo a
   fração de medidas em que todos os qubits concordam.

@@ -16,8 +16,8 @@ order is physically distinguishable** — the non-Abelian signature.
 | Braiding non-commutativity (C2) | noiseless | commutator L1 norm = 6 (exact); B_R∘B_S → ch2, B_S∘B_R → ch1 | same |
 | Noiseless round (C3) | noiseless | **total deviation vs theory = 0**, canonical rational arithmetic | same |
 | ZYQL trivalent kernel (C4) | noiseless | 1 / 0 / REFUSED with 1 oracle call, 3/3 cases | same |
-| Hardware miniature (C5) | **a production superconducting QPU the provider_fez** | ch2 = 98.1% (job `internal`) vs ch1 = 95.8% | same |
-| ZYQL battery on hardware (C6) | **a production superconducting QPU the provider_fez** | decisions 1, 0, REFUSED — 3/3 PASS (job `internal`) | `experiments/zyql_hardware_battery.json` |
+| Hardware miniature (C5) | **a production superconducting QPU the hw-gamma** | ch2 = 98.1% (job `internal`) vs ch1 = 95.8% | same |
+| ZYQL battery on hardware (C6) | **a production superconducting QPU the hw-gamma** | decisions 1, 0, REFUSED — 3/3 PASS (job `internal`) | `experiments/zyql_hardware_battery.json` |
 
 - Script: `experiments/s3_qutrit_miniature.py` (noiseless, exact)
 - Hardware submission: `experiments/submit_fez.py`, `experiments/zyql_hardware_battery.py`
@@ -27,7 +27,7 @@ order is physically distinguishable** — the non-Abelian signature.
   (https://serenasolutions.github.io/qalqon-quantum-ia/zephirum-v160.html)
 
 **Expanded scientific sweep (26 circuits):** braid-angle sweep, braid-word
-sweep and Pauli error map with chi-square per point — submitted to the provider_fez,
+sweep and Pauli error map with chi-square per point — submitted to the hw-gamma,
 job `internal`; harvest pending (roadmap R0). Scripts already in
 repo: `experiments/scientific_sweep.py`, `experiments/analyze_sweep.py`.
 
@@ -56,11 +56,11 @@ confrontation vs textbook an industry-standard quantum SDK (job `internal`): dep
 
 | Evidence | Mode | Result | Receipt |
 |----------|------|--------|---------|
-| Shot sweep (512 to 16384) | **a production superconducting QPU the provider_fez** | 100% accuracy (3/3 cases across 6 shot levels), 0 spurious refusals | [`experiments/refusal_receipt.json`](../experiments/refusal_receipt.json) |
+| Shot sweep (512 to 16384) | **a production superconducting QPU the hw-gamma** | 100% accuracy (3/3 cases across 6 shot levels), 0 spurious refusals | [`experiments/refusal_receipt.json`](../experiments/refusal_receipt.json) |
 | Protocol verdict | Hardware validation | **VALIDADO** in interval [512, 16384] shots | same |
-| Low-shot sweep (64 to 384) | **a production superconducting QPU the provider_kingston** | 100% accuracy (3/3 cases across 4 shot levels), verdicts EXATO down to 64 shots — **sub-512 gap CLOSED** | [`experiments/round_b_receipt.json`](../experiments/round_b_receipt.json) |
+| Low-shot sweep (64 to 384) | **a production superconducting QPU the provider_hw-beta** | 100% accuracy (3/3 cases across 4 shot levels), verdicts EXATO down to 64 shots — **sub-512 gap CLOSED** | [`experiments/round_b_receipt.json`](../experiments/round_b_receipt.json) |
 
-- Hardware: a production superconducting QPU `the provider_fez` (open plan, test laboratory)
+- Hardware: a production superconducting QPU `the hw-gamma` (open plan, test laboratory)
 - Jobs: `internal` (512), `internal` (1024), `internal` (2048), `internal` (4096), `internal` (8192), `internal` (16384)
 - Master receipt seal: `9cd39440a49373600b6d1eaf79e22f6e2bdacf133491c9faf748ec71a1be9b3a`
 - Full details in [`docs/ZYQL_STATISTICAL_PROTOCOL.md`](ZYQL_STATISTICAL_PROTOCOL.md#6-validação-em-hardware).

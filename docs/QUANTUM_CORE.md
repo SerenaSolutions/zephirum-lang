@@ -20,15 +20,15 @@ Este documento fixa a arquitetura real, verificável por anyone com os recibos.
 
 ## Provas em silício (recibos selados, job IDs públicos)
 
-1. **Rodada A** — the provider_fez (a production superconducting QPU 156q), 512–16384 shots: vereditos trivalentes exatos.
-2. **Rodada B** — the provider_kingston, shots 64/128/256/384, jobs reais:
+1. **Rodada A** — the hw-gamma (a production superconducting QPU 156q), 512–16384 shots: vereditos trivalentes exatos.
+2. **Rodada B** — the provider_hw-beta, shots 64/128/256/384, jobs reais:
    `internal`, `internal`, `internal`,
    `internal` — veredito `RODADA_B_VERIFICADA_TRIVALENTE_EXATO`,
    exato inclusive a 64 shots (recibo: `experiments/round_b_receipt.json`).
 3. **Bateria trivalente em hardware** — job `internal` (3/3 PASS).
 4. **Ánions S3** — fusão de par de qualquerons não-abelianos, ordem de trançado
-   distinguível no silício (98,1% vs 95,8%, the provider_fez).
-5. **Entropia quântica** — pool de 8192 bits medidos no the provider_marrakesh
+   distinguível no silício (98,1% vs 95,8%, the hw-gamma).
+5. **Entropia quântica** — pool de 8192 bits medidos no the provider_hw-alpha
    (job `internal`), embutido na selagem dos recibos v2.
 
 Todos verificáveis offline: `python3 scripts/receipt_explorer.py experiments/round_b_receipt.json`

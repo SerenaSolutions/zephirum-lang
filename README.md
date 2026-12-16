@@ -30,7 +30,7 @@ Three properties are enforced, not advertised:
 
 What is verified today: the full test suite runs in CI on Python 3.10, 3.11 and 3.12, the
 conformance corpus passes including boundary cases, and a hardware witness was executed on
-`ibm_fez` (512 shots, Bell pair) with the exact verdict decided before the hardware call.
+`hw-gamma` (512 shots, Bell pair) with the exact verdict decided before the hardware call.
 What is not claimed: quantum advantage, integration-tested third-party adapters, or results
 beyond the published receipts.
 

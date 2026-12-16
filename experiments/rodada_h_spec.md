@@ -20,7 +20,7 @@ zne_verdict decide MITIGATED ou REFUSED com base no guard; registrar os 3 job ID
 
 ## H4-QPU — kernel concentrado sob ruido real
 Feature map RY(pi*x) em 4 qubits, kernel_matrix de 4 pontos x,y; medir em 2 backends
-com T1/T2 diferentes (ex.: fez vs kingston); kernel_concentration_verdict por backend.
+com T1/T2 diferentes (ex.: fez vs hw-beta); kernel_concentration_verdict por backend.
 Esperado honesto: backend mais ruidoso se aproxima mais do valor uniforme 2^-4.
 
 ## H5-QPU — GHZ n=16 no hardware vs MPS

@@ -9,7 +9,7 @@ qualquer terceiro recompute tudo.
 
 | item | valor |
 | --- | --- |
-| backend | the provider_marrakesh |
+| backend | the provider_hw-alpha |
 | job | internal |
 | shots por circuito | 1024 |
 | epsilon declarado | 0.05 |
