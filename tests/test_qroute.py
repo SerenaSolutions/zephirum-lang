@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Serena Quantum Solutions
 """Testes do Q-ROUTE: vereditos, Grover e integridade do recibo."""
 import json
+import pytest
 import os
 import sys
 
@@ -76,6 +77,7 @@ def test_circuito_de_hardware_reproduz_a_simulacao():
 
 
 def test_ensaio_em_backend_falso_nao_se_disfarca_de_qpu():
+    pytest.importorskip("qiskit_ibm_runtime", reason="extra de QPU nao instalado")
     r = core.executa(_m("entrega_sp_completo.json"), 120, 0.35, dry=True, silencioso=True)
     assert "NAO e QPU" in r["hardware"]["modo"]
     assert r["hardware"]["job_id"] is None

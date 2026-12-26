@@ -4,7 +4,7 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-ok = falhas = 0
+ok = falhas = pulos = 0
 def checa(n, c, x=""):
     global ok, falhas
     if c: ok += 1; print(f"  OK   {n} {x}")
@@ -22,6 +22,11 @@ try:
     qc_volta, gates_volta = from_openqasm3(src)
     checa("oq3 round-trip preserva as 3 portas", len(gates_volta) == len(gates), f"({gates_volta})")
     checa("oq3 round-trip preserva o CNOT", any("CNOT" in g for g in gates_volta))
+except ImportError as e:
+    # Dependencia opcional ausente e PULO declarado, nunca FALHA: tratar
+    # ausencia de extra como defeito foi o que mascarou o estado real da suite.
+    pulos += 1
+    print(f"  PULO oq3 (extra ausente: {e})")
 except Exception as e:
     checa("oq3 executavel", False, f"{type(e).__name__}: {e}")
 
@@ -69,5 +74,5 @@ try:
 except Exception as e:
     checa("rag executavel", False, f"{type(e).__name__}: {e}")
 
-print(f"RESULTADO ORFAOS: {ok} ok / {falhas} falhas")
+print(f"RESULTADO ORFAOS: {ok} ok / {falhas} falhas / {pulos} pulos")
 sys.exit(1 if falhas else 0)

@@ -1,11 +1,18 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Serena Quantum Solutions
-"""Baterias escritas como script (sys.exit no import) sao excluidas da coleta direta
-e executadas como subprocesso por tests/test_baterias_script.py."""
-import pathlib
+"""Separa as provas em formato de script da coleta do pytest.
 
-AQUI = pathlib.Path(__file__).parent
-SCRIPTS = sorted(p.name for p in AQUI.glob("test_*.py")
-                 if "sys.exit" in p.read_text(encoding="utf-8", errors="ignore")
-                 and p.name not in ("test_baterias_script.py",))
-collect_ignore = list(SCRIPTS)
+Motivo (defeito observado): os arquivos abaixo são provas executáveis que
+chamam sys.exit() no nível do módulo. Sob pytest isso não vira "skip": vira
+INTERNALERROR na coleta, e a suíte inteira morre antes do primeiro teste.
+O CI já os executa pelo caminho de script (ver .github/workflows/ci.yml,
+passo "provas em formato de script"), então aqui eles ficam fora da coleta
+sem perder cobertura.
+"""
+
+collect_ignore = [
+    "test_auditkit.py",
+    "test_cirq.py",
+    "test_protocols.py",
+    "test_modulos_orfaos.py",
+]
