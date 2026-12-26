@@ -89,13 +89,16 @@ src/zephirum.egg-info/entry_points.txt
 src/zephirum.egg-info/requires.txt
 src/zephirum.egg-info/top_level.txt
 src/zephirum/adapters/__init__.py
+src/zephirum/adapters/cudaq_backend.py
 src/zephirum/adapters/qbraid_backend.py
 src/zephirum/adapters/qiskit_backend.py
 src/zqgate/__init__.py
 src/zqgate/cli.py
 tests/conftest.py
+tests/test_adaptador_cudaq.py
 tests/test_adaptador_qbraid.py
 tests/test_adaptador_qiskit.py
+tests/test_admissao_hostil.py
 tests/test_ancoragem_e_metadados.py
 tests/test_auditkit.py
 tests/test_baterias_script.py
@@ -142,4 +145,5 @@ tests/test_zyclotron.py
 tests/test_zyclotron_app.py
 tests/test_zyclotron_service.py
 tests/test_zyql_algebra.py
+tests/test_zyql_chat.py
 tests/test_zyql_ten.py

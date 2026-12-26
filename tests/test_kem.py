@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Serena Quantum Solutions
-try:
-    import pqcrypto  # noqa: F401
-except ImportError:  # extra 'pq' nao instalado: pular a bateria inteira
-    print("SKIP: extra 'pq' nao instalado (pqcrypto)")
-    raise SystemExit(0)
+import pytest
+
+# Extra 'pq' ausente deve pular a bateria, nao derrubar a coleta da suite.
+# Antes: raise SystemExit(0) no nivel do modulo, que sob pytest vira
+# INTERNALERROR e impede qualquer teste de rodar.
+pytest.importorskip("pqcrypto", reason="extra 'pq' nao instalado")
 # -*- coding: utf-8 -*-
 """Bateria Z-KEM: confidencialidade pos-quantica (camada 3 do Z-QEA).
 6 casos: roundtrip, chave errada, tamper no ciphertext KEM, tamper no
