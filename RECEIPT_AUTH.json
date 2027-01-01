@@ -32,12 +32,12 @@
    "detail": "['[1] ASSINATURA_INVALIDA', '[1] CADEIA_QUEBRADA']"
   }
  },
- "chave_publica": "VDFaMO6LK+LjIJDEWkZqxkQJuLF9g4/7A4RMwReEdJo=",
+ "chave_publica": "am2HUkyxOwEaPe9HKAbGZyBp1wuUW+5MfR0zHA6MlGg=",
  "niveis": [
   "integridade",
   "autenticidade",
   "reprodutibilidade",
   "correcao"
  ],
- "RECEIPT_HASH": "7bf473d4ea962f12bb61ce616ca12e21"
+ "RECEIPT_HASH": "99bd57501354819a2e6375d239f54741"
 }

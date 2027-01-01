@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Serena Quantum Solutions
 """Space público: verifica recibo Z-QEA chamando o endpoint do projeto."""
 import json, os, urllib.request, gradio as gr
 
