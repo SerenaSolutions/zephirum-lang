@@ -58,10 +58,19 @@ checa("3 evidencia amarrada ao recibo",
       and a.get("receipt_hash")!=c.get("receipt_hash"),
       f"igual={a.get('input_commitment','')[:8]} diferente={c.get('input_commitment','')[:8]}")
 
-# 4. carimbo de tempo real e coerente
-checa("4 carimbo de tempo real", a.get("started_at") and a.get("finished_at")
-      and a["started_at"] <= a["finished_at"] and a["started_at"][:4] == "2026",
-      f"{a.get('started_at','?')[11:19]} -> {a.get('finished_at','?')[11:19]}")
+# 4. carimbo de tempo real e coerente (sem ano fixo: o teste envelheceria sozinho)
+def _ts(v):
+    from datetime import datetime
+    return datetime.fromisoformat(str(v).replace("Z", "+00:00")).replace(tzinfo=None)
+
+from datetime import datetime, timezone
+_agora = datetime.now(timezone.utc).replace(tzinfo=None)
+checa("4 carimbo de tempo real",
+      bool(a.get("started_at")) and bool(a.get("finished_at"))
+      and _ts(a["started_at"]) <= _ts(a["finished_at"])
+      and abs((_agora - _ts(a["finished_at"])).total_seconds()) < 3600,
+      f"{a.get('started_at','?')[11:19]} -> {a.get('finished_at','?')[11:19]} "
+      f"(agora {_agora.strftime('%Y-%m-%d %H:%M:%S')})")
 
 # 5. fail-closed nao auto-referencial: adultera evidencia E o hash do manifesto
 d = tempfile.mkdtemp(dir=tmp); p = os.path.join(d, "adulterado.py")
